@@ -1,3 +1,0 @@
-```
-bash script.sh
-```
