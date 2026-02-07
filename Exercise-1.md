@@ -8,7 +8,7 @@ mkdir Exercise_1
 **Transfer Fasta 1/2 Files from Local to Cluster**
 
 ```
-scp /path/to/local/file/ myuser123@txfer.gacrc.uge.edu:/scratch/tm31024/Exercise_1/ .
+scp /path/to/local/file/ myuser123@txfer.gacrc.uga.edu:/scratch/tm31024/Exercise_1/ .
 ```
 
 **Create File**
