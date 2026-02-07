@@ -16,7 +16,7 @@ scp /path/to/local/file/ myuser123@txfer.gacrc.uga.edu:/scratch/tm31024/Exercise
 touch script.sh
 ```
 
-**Edit script.sh File to Run Counts"
+**Edit script.sh File to Run Counts**
 ```
 vi script.sh
 ```
