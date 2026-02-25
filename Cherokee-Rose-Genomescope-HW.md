@@ -48,3 +48,5 @@ scp tm31024@txfer.gacrc.uga.edu:/scratch/tm31024/CherokeeRose/CRosereads.histo \
 ```
 
 **Plug into Genomescope!**
+
+http://genomescope.org/analysis.php?code=UQRkCQMwykGG6EoB966P
