@@ -13,15 +13,15 @@ scp /path/to/local/file/ myuser123@txfer.gacrc.uga.edu:/scratch/tm31024/Exercise
 
 **Create File**
 ```
-touch script.sh
+vim script.sh
 ```
 
 **Edit script.sh File to Run Counts**
 ```
-vi script.sh
+vim script.sh
 ```
 **Creating a Command to Count Fasta Sequences in script.sh**
-Inside vi, use 'i' to insert (edit)
+Inside vim, use 'i' to insert (edit)
 ```
 #!/bin/bash
 grep ">" Fasta_1.txt.txt Fasta_2.txt.txt | wc -l
