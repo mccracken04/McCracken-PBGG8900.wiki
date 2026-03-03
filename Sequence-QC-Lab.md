@@ -54,3 +54,5 @@ prefetch --option-file rose_data.txt
 ```
 sbatch downloadscript.sh
 ```
+
+Files were too large to download at the time so not able to run QC on them. 
