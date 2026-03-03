@@ -60,7 +60,7 @@ jellyfish histo reads.jf > reads.histo
 **Export Histo**
 
 ```
- scp tm31024@txfer.gacrc.uga.edu:/scratch/tm31024/CherokeeRose/CRosereads.histo \
+ scp tm31024@txfer.gacrc.uga.edu:/scratch/tm31024/Jellyfish/reads.histo \
 /Users/trentmccracken/Desktop/Spring2026UGAMasters/PBGG8900/
 ```
 
