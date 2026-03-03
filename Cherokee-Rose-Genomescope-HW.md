@@ -21,7 +21,7 @@ vim CRoseJellyfish.sh
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=10G
-#SBATCH --time=02:00:00
+#SBATCH --time=09:00:00
 #SBATCH --output=CRosejellyread%j.out
 #SBATCH --error=CRosejellyread%j.err
 #SBATCH --mail-type=END,FAIL
