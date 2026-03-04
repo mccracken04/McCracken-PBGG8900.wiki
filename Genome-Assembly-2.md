@@ -101,29 +101,4 @@ stats.sh Hifiasm_output.bp.p_ctg.fasta > Hifiasm_output.bp.p_ctg.stats.txt
 
 **Output from .txt file**
 
-A       C       G       T       N       IUPAC   Other   GC      GC_stdev
-0.2999  0.1994  0.1987  0.3020  0.0000  0.0000  0.0000  0.3981  0.0331
-
-Main genome scaffold total:             36
-Main genome contig total:               36
-Main genome scaffold sequence total:    1.935 Mb
-Main genome contig sequence total:      1.935 Mb        0.000% gap
-Main genome scaffold N/L50:             12/49.088 Kbp
-Main genome contig N/L50:               12/49.088 Kbp
-Main genome scaffold N/L90:             30/35.916 Kbp
-Main genome contig N/L90:               30/35.916 Kbp
-Max scaffold length:                    299.379 Kbp
-Max contig length:                      299.379 Kbp
-Number of scaffolds > 50 KB:            11
-% main genome in scaffolds > 50 KB:     49.78%
-
-
-Minimum         Number          Number          Total           Total           Scaffold
-Scaffold        of              of              Scaffold        Contig          Contig  
-Length          Scaffolds       Contigs         Length          Length          Coverage
---------        --------------  --------------  --------------  --------------  --------
-    All                     36              36       1,934,956       1,934,956   100.00%
- 25 Kbp                     36              36       1,934,956       1,934,956   100.00%
- 50 Kbp                     11              11         963,231         963,231   100.00%
-100 Kbp                      2               2         432,666         432,666   100.00%
-250 Kbp                      1               1         299,379         299,379   1
+<img width="588" height="494" alt="Screenshot 2026-03-04 at 4 06 02 PM" src="https://github.com/user-attachments/assets/0174c9da-5e9e-46b4-8a28-79356fab4dba" />
