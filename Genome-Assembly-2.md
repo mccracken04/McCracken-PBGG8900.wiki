@@ -69,7 +69,7 @@ ml hifiasm/0.25.0
 hifiasm -o Hifiasm_output_Hi-C --hg-size 50m --h1 subset_HiC_R1.fastq.gz --h2 subset_HiC_R2.fastq.gz subset_SRR29286022.fastq
 ```
 
-** Convert the .gfa file to FASTA file**
+**Convert the .gfa file to FASTA file**
 
 ```
 #awk is saying wherever you see the prefix to cut it out and make a fasta file
