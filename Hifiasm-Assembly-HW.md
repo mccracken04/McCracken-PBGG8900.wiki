@@ -64,8 +64,11 @@ sstat -j 11072.batch --format=JobID,AveCPU,MaxRSS
 
 ```
 #awk is saying wherever you see the prefix to cut it out and make a fasta file
+Hifiasm_output_Hi-C.hic.hap1.p_ctg.gfa
+Hifiasm_output_Hi-C.hic.hap2.p_ctg.gfa
 
-awk '/^S/{print ">"$2;print $3}' Hifiasm_output.bp.p_ctg.gfa > Hifiasm_output.bp.p_ctg.fasta
+awk '/^S/{print ">"$2;print $3}' Hifiasm_output_Hi-C.hic.hap1.p_ctg.gfa > Hifiasm_output_Hi-C.hic.hap1.p_ctg.fasta
+awk '/^S/{print ">"$2;print $3}' Hifiasm_output_Hi-C.hic.hap2.p_ctg.gfa > Hifiasm_output_Hi-C.hic.hap2.p_ctg.fasta
 ```
 
 **See Assembly Stats**
@@ -73,20 +76,31 @@ awk '/^S/{print ">"$2;print $3}' Hifiasm_output.bp.p_ctg.gfa > Hifiasm_output.bp
 ```
 #bbmap is the easiest for this
 #create a batch script for this!
-vim bbmap.sh
+vim bbmapHiC.sh
 
 #!/bin/bash
-#SBATCH --job-name=WithHiC
+#SBATCH --job-name=bbmapHiC
 #SBATCH --partition=batch
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=10G
 #SBATCH --time=02:00:00
-#SBATCH --output=WithoutHiC%j.out
-#SBATCH --error=WithoutHiC%j.err
+#SBATCH --output=bbmapHiC%j.out
+#SBATCH --error=bbmapHiC%j.err
 #SBATCH --mail-type=END,FAIL
 #SBATCH --mail-user=tm31024@uga.edu
 
 ml BBMap/39.19-GCC-13.3.0
-stats.sh Hifiasm_output.bp.p_ctg.fasta > Hifiasm_output.bp.p_ctg.stats.txt
+stats.sh Hifiasm_output_Hi-C.hic.hap1.p_ctg.fasta > Hifiasm_output_Hi-C.hic.hap1.p_ctg.stats.txt
+stats.sh Hifiasm_output_Hi-C.hic.hap2.p_ctg.fasta > Hifiasm_output_Hi-C.hic.hap2.p_ctg.stats.txt
 ```
+
+*Output from Hap 1 txt**
+
+<img width="653" height="380" alt="Screenshot 2026-03-05 at 1 57 20 PM" src="https://github.com/user-attachments/assets/e3133ede-c41a-4772-bbca-71e396839f17" />
+
+
+**Output from Hap2 txt**
+
+<img width="641" height="375" alt="Screenshot 2026-03-05 at 1 58 15 PM" src="https://github.com/user-attachments/assets/f87c5c3e-9594-4782-bd26-181ec7611c21" />
+
