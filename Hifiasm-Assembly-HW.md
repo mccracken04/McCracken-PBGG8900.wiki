@@ -95,12 +95,12 @@ stats.sh Hifiasm_output_Hi-C.hic.hap1.p_ctg.fasta > Hifiasm_output_Hi-C.hic.hap1
 stats.sh Hifiasm_output_Hi-C.hic.hap2.p_ctg.fasta > Hifiasm_output_Hi-C.hic.hap2.p_ctg.stats.txt
 ```
 
-*Output from Hap 1 txt**
+### Output from Hap 1 txt
 
 <img width="653" height="380" alt="Screenshot 2026-03-05 at 1 57 20 PM" src="https://github.com/user-attachments/assets/e3133ede-c41a-4772-bbca-71e396839f17" />
 
 
-**Output from Hap2 txt**
+### Output from Hap2 txt
 
 <img width="641" height="375" alt="Screenshot 2026-03-05 at 1 58 15 PM" src="https://github.com/user-attachments/assets/f87c5c3e-9594-4782-bd26-181ec7611c21" />
 
