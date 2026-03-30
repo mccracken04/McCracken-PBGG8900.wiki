@@ -77,9 +77,9 @@ awk 'BEGIN{OFS="\t"}{print $1, $NF}' Hifiasm_output.bp.hap2.p_ctg_DpnII.txt > \
 ml BWA/0.7.18-GCCcore-13.3.0
 bwa index Hifiasm_output.bp.hap1.p_ctg.fasta
 bwa index Hifiasm_output.bp.hap2.p_ctg.fasta
+```
 
 # .SH File
-
 ```
 juicer.sh \
         -g Hifiasm_output.bp.p_ctg \
