@@ -81,18 +81,30 @@ bwa index Hifiasm_output.bp.hap2.p_ctg.fasta
 
 # .SH File
 ```
-juicer.sh \
-        -g Hifiasm_output.bp.p_ctg \
-        -D /apps/eb/Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9/CPU/ \
-        -z ./references/HHifiasm_output.bp.hap1.p_ctg.fasta \
-        -p ./restriction_sites/Hifiasm_output.bp.hap1.p_ctg_DpnII.chrom.sizes \
-        -y ./restriction_sites/Hifiasm_output.bp.hap1.p_ctg_DpnII.txt
+#!/bin/bash
+#SBATCH --job-name=juicer_hap1
+#SBATCH --partition=batch
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=40G
+#SBATCH --time=06:00:00
+#SBATCH --output=juicer_hap1_%j.out
+#SBATCH --error=juicer_hap1_%j.err
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=tm31024@uga.edu
+
+module purge
+ml Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9
+
+cd /scratch/tm31024/CherokeeRose_Genome_Assembly/Analysis/Juicer/Hap1
+
+/apps/eb/Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9/CPU/juicer.sh \
+    -g hap1 \
+    -D /apps/eb/Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9/CPU/ \
+    -z /scratch/tm31024/CherokeeRose_Genome_Assembly/Analysis/01_Hifiasm/Hifiasm_output.bp.hap1.p_ctg.fasta \
+    -p ./hap1_restriction_sites/Hifiasm_output.bp.hap1.p_ctg_DpnII.chrom.sizes \
+    -y ./hap1_restriction_sites/Hifiasm_output.bp.hap1.p_ctg_DpnII.txt \
+    -t 4
 
 #Same for hap2 
-juicer.sh \
-        -g Hifiasm_output.bp.p_ctg \
-        -D /apps/eb/Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9/CPU/ \
-        -z ./references/HHifiasm_output.bp.hap2.p_ctg.fasta \
-        -p ./restriction_sites/Hifiasm_output.bp.hap2.p_ctg_DpnII.chrom.sizes \
-        -y ./restriction_sites/Hifiasm_output.bp.hap2.p_ctg_DpnII.txt
 ```
