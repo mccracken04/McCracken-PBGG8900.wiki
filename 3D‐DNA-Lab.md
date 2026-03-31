@@ -15,6 +15,18 @@ ln -s Path_to/Juicer/references/*fasta .
 ```
 ml 3D-DNA/201008-foss-2023a-Python-2.7.18
 
+
+#!/bin/bash
+#SBATCH --job-name=3D-DNARun
+#SBATCH --partition=batch
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=40G
+#SBATCH --time=06:00:00
+#SBATCH --output=3D_%j.out
+#SBATCH --error=3D_%j.err
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=tm31024@uga.edu
 run-asm-pipeline.sh Hifiasm_output.bp.p_ctg.fasta merged_nodups.txt
 
 
