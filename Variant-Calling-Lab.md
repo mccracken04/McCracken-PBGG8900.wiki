@@ -1,14 +1,23 @@
 ## Let's talk software
 
 **Sabre** - demultiplex your samples
+
 **FastQC** - Examine read quality metrics
+
 **Cutadapt** - Trim adapters and low-quality bases from reads
+
 **BWA** - Algin DNA reads to a reference genome
+
 **Samtools** - Manipulates SAM/BAM, alignment viewer
+
 **IGV** - Alignment viewer (GUI)
+
 **GATK** - Identify sequence variation in germline DNA data
+
 **Picard** - Manipulate VCF format files
+
 **SnpEFF** - Annotate sequence variation and predict functional impact
+
 **Stacks** - call variants for samples w/o a reference genome
 
 
@@ -54,7 +63,7 @@ ml SRA-Toolkit/3.2.0-gompi-2024a
 interact
 fastqc –o results_1  SRR7774164_1.fastq
 fastqc –o results_2  SRR7774164_2.fastq
-``
+```
 
 ## Download .html file to see fastqc results to determine how much we cut using Cutadapt
 
@@ -79,4 +88,38 @@ cutadapt -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCA -A AGATCGGAAGAGCGTCGTGTAGGGAAAGAGT
 
 Upload the cut adapt to hw file /work/pbgg8900/myid
 
-Download TTTehobrome cacao genome for variant calling
+Download Theobrome cacao genome for variant calling
+
+# Index and Read Align
+
+```
+#!/bin/bash
+#SBATCH --job-name=alignment
+#SBATCH --partition=batch
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=40G
+#SBATCH --time=05:00:00
+#SBATCH --output=readalign%j.out
+#SBATCH --error=readalign%j.err
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=tm32104@uga.edu
+
+bwa mem Tcacao_523_v2.Chrom.0.fa trimmed_R1.fastq trimmed_R2.fastq | samtools view -bSh -o SRR7774156_sorted.bam
+```
+
+## Turning BAM into SAM
+
+```
+samtools view -h SRR7774156_sorted.bam > SRR7774156_sorted.sam
+```
+
+## % of Reads Mapped
+
+```
+samtools flagstat SRR7774156_sorted.bam
+```
+100000 + 0 in total (QC-passed reads + QC-failed reads)
+95000 + 0 mapped (95.00% : N/A)
+
+95% of reads mapped (change this is just a placeholder)
