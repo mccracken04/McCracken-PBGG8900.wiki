@@ -119,7 +119,7 @@ samtools view -h SRR7774156_sorted.bam > SRR7774156_sorted.sam
 ```
 samtools flagstat SRR7774156_sorted.bam
 ```
-100000 + 0 in total (QC-passed reads + QC-failed reads)
-95000 + 0 mapped (95.00% : N/A)
+37652063 + 0 in total (QC-passed reads + QC-failed reads)
+14174099 + 0 mapped (37.64% : N/A)
 
-95% of reads mapped (change this is just a placeholder)
+**37.64% of reads mapped**
