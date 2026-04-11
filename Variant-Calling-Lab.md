@@ -123,3 +123,38 @@ samtools flagstat SRR7774156_sorted.bam
 14174099 + 0 mapped (37.64% : N/A)
 
 **37.64% of reads mapped**
+
+Lab steps from Wednesday did not save come back and trace back steps
+
+
+## Step 13 Calling Variants
+
+putting both into a .sh file
+filtering SNPs and INDELs
+
+```
+#!/bin/bash
+#SBATCH --job-name=Variants
+#SBATCH --partition=batch
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=40G
+#SBATCH --time=05:00:00
+#SBATCH --output=variant%j.out
+#SBATCH --error=variant%j.err
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=tm32104@uga.edu
+
+gatk SelectVariants \
+        -R Tcacao_523_v2.Chrom.0.fa \
+        -V Final_SRR7774156_Variant_raw.vcf \
+        -select-type SNP \
+        -O Final_SRR7774156_SNP_raw.vcf
+
+
+gatk SelectVariants \
+        -R Tcacao_523_v2.Chrom.0.fa \
+        -V Final_SRR7774156_Variant_raw.vcf \
+        -select-type INDEL \
+        -O Final_SRR7774156_INDEL_raw.vcf
+``` 
