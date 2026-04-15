@@ -158,3 +158,35 @@ gatk SelectVariants \
         -select-type INDEL \
         -O Final_SRR7774156_INDEL_raw.vcf
 ``` 
+
+## Variant Calling Step 19
+
+```
+gatk HaplotypeCaller \
+        -R Tcacao_523_v2.Chrom.0.fa \
+        -I Final_SRR7774156_BR_reads.bam \
+        -O Final_SRR7774156_BR_Variant_raw.g.vcf \
+        -ERC GVCF
+```
+
+## Joint Genotyping: Merge VCF
+
+```
+#!/bin/bash
+#SBATCH --job-name=merge
+#SBATCH --partition=batch
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=40G
+#SBATCH --time=05:00:00
+#SBATCH --output=merge%j.out
+#SBATCH --error=merge%j.err
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=tm32104@uga.edu
+
+ml GATK/4.6.0.0-GCCcore-13.2.0-Java-17
+
+gatk GenomicsDBImport --genomicsdb-workspace-path my_database --intervals Chromosome_1 --intervals Chromosome_2 --intervals Chromosome_3 --intervals Chromosome_4 --intervals Chromosome_5 --intervals Chromosome_6 --intervals Chromosome_7 --intervals Chromosome_8 --intervals Chromosome_9 --intervals Chromosome_10 --variant Final_SRR7774157_BR_Variant_raw.g.vcf
+```
+
+Using BCF tools figure out how many SNPs are in the data set!
